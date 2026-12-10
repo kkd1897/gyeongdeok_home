@@ -1558,6 +1558,17 @@ main {
   color: var(--ink-body);
 }
 
+.project-media-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.project-thumb-btn {
+  height: 118px;
+}
+
 .project-meta {
   margin: 0;
   font-size: 0.8125rem;
@@ -2290,6 +2301,15 @@ img {
   }
 
   .pub-thumb-btn {
+    height: 168px;
+  }
+
+  .project-media-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .project-thumb-btn {
     height: 168px;
   }
 
