@@ -210,7 +210,7 @@
       refs: [
         { id: "C.1", label: "I-VAMOS (CHI '26)", target: "#pub-ivamos" },
         { id: "C.2", label: "I-Scratch (CHI '25)", target: "#pub-iscratch" },
-        { id: "Proj", label: "Goalba11y Launcher", target: "#proj-launcher" },
+        { id: "Proj", label: "Goalba11y", target: "#proj-goalball" },
         { id: "Proto", label: "HapTalk", target: "#proj-haptalk" }
       ]
     },
@@ -222,7 +222,7 @@
       refs: [
         { id: "C.1", label: "I-VAMOS (CHI '26)", target: "#pub-ivamos" },
         { id: "C.2", label: "I-Scratch (CHI '25)", target: "#pub-iscratch" },
-        { id: "Proj", label: "Goalba11y Co-Design", target: "#proj-goalball" }
+        { id: "Proj", label: "Goalba11y", target: "#proj-goalball" }
       ]
     },
     "haptics:understand": {

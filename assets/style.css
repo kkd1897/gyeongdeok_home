@@ -1475,11 +1475,6 @@ main {
   gap: 1.15rem;
 }
 
-.project-card--featured {
-  grid-column: 1 / -1;
-  border-left: 3.5px solid var(--pillar-sports);
-}
-
 .project-card--exploratory {
   background: var(--surface-subtle);
   border-style: dashed;
