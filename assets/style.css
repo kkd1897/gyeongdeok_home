@@ -1301,6 +1301,11 @@ main {
   object-position: center;
 }
 
+.pub-thumb-video {
+  display: block;
+  pointer-events: none;
+}
+
 .pub-body {
   min-width: 0;
   display: flex;

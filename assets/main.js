@@ -473,16 +473,35 @@
     document.querySelectorAll(".pub-thumb-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var img = btn.querySelector("img");
-        if (!img) return;
+        var fullSrc = btn.getAttribute("data-full-src") || (img ? img.src : "");
+        if (!fullSrc) return;
+        var altText = btn.getAttribute("data-alt") || (img ? img.alt : "");
         lastFocusedEl = btn;
-        lightboxImg.src = btn.getAttribute("data-full-src") || img.src;
-        lightboxImg.alt = img.alt;
+        lightboxImg.src = fullSrc;
+        lightboxImg.alt = altText;
         lightboxTitle.textContent =
           btn.getAttribute("data-title") || "Publication Figure";
-        lightboxCaption.textContent = img.alt;
+        lightboxCaption.textContent = altText;
         lightbox.showModal();
       });
     });
+
+    /* Respect prefers-reduced-motion for muted thumbnail loop videos */
+    var thumbVideos = document.querySelectorAll(".pub-thumb-video");
+    if (thumbVideos.length) {
+      var reduceMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      thumbVideos.forEach(function (vid) {
+        if (reduceMotion) {
+          vid.removeAttribute("autoplay");
+          vid.pause();
+        } else {
+          var p = vid.play();
+          if (p && typeof p.catch === "function") p.catch(function () {});
+        }
+      });
+    }
 
     if (lightboxClose) {
       lightboxClose.addEventListener("click", function () {
