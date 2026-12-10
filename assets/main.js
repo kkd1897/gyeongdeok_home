@@ -475,7 +475,7 @@
         var img = btn.querySelector("img");
         if (!img) return;
         lastFocusedEl = btn;
-        lightboxImg.src = img.src;
+        lightboxImg.src = btn.getAttribute("data-full-src") || img.src;
         lightboxImg.alt = img.alt;
         lightboxTitle.textContent =
           btn.getAttribute("data-title") || "Publication Figure";
