@@ -112,6 +112,51 @@ const MODEL_CATALOG = {
   }
 };
 
+const KO_3D = {
+  versions: {
+    original: "CHI '26 기본 프로토타입 (투표지 슬라이드 가이드, 4부품 스프링 도장, 고정형 웹캠 거치대)",
+    extended: "투표지 가이드를 확장하고 상부 하우징과 로드를 일체화한 개선 버전"
+  },
+  groups: {
+    "Ballot Slide Frame": "투표지 슬라이드 프레임",
+    "Spring-Loaded Stamp": "스프링 기표 도장",
+    "Webcam Stand": "웹캠 거치대"
+  },
+  parts: {
+    "orig-main-plate": { name: "메인 플레이트", desc: "상단 카메라 인식 창 아래로 종이 투표지를 정렬하는 기본 슬롯 베이스입니다." },
+    "orig-paper-guard": { name: "용지 가이드 레일", desc: "종이 투표지를 세로로 밀 때 들뜨지 않도록 평탄하게 잡아주는 레일입니다." },
+    "orig-stamp-lower": { name: "하부 하우징", desc: "기표 도장을 후보자 기표란 위치에 정확히 정렬해 주는 하부 슬리브입니다." },
+    "orig-stamp-upper": { name: "상부 하우징", desc: "수직 스프링 기표 동작을 지지하는 상부 가이드 하우징입니다." },
+    "orig-stamp-knob": { name: "상단 노브 캡", desc: "유권자가 촉각으로 확인하고 눌러 기표하는 상단 캡입니다." },
+    "orig-stamp-rod": { name: "플런저 로드", desc: "누르는 힘을 도장 헤드로 전달하는 내부 로드 부품입니다." },
+    "orig-webcam-stand": { name: "고정형 웹캠 거치대", desc: "투표지 ROI 위 일정 초점 거리에 UVC 웹캠을 고정하는 거치대입니다." },
+    "ext-main-plate": { name: "메인 플레이트 (확장형)", desc: "더 넓고 긴 종이 투표지 규격을 수용하도록 확장된 슬라이드 플레이트입니다." },
+    "ext-paper-guard": { name: "용지 가이드 레일 (확장형)", desc: "확장 슬라이드 프레임용 보강 가이드 레일입니다." },
+    "ext-stamp-lower": { name: "하부 하우징 (확장형)", desc: "정렬 공차를 개선한 확장형 하부 도장 슬리브입니다." },
+    "ext-stamp-upper-rod": { name: "상부 하우징 + 로드 일체형", desc: "조립을 단순화하기 위해 상부 하우징과 로드를 하나로 통합한 부품입니다." },
+    "ext-stamp-knob": { name: "상단 노브 캡", desc: "확장형 스프링 기표 도장용 촉각 상단 캡입니다." },
+    "ext-stamp-pin": { name: "고정 핀", desc: "일체형 상부 로드와 기표 도장 결합을 고정하는 핀입니다." }
+  },
+  loading: (name) => `${name} 모델 불러오는 중...`,
+  failed: "3D STL 모델을 불러오지 못했습니다."
+};
+
+function isKoLang() {
+  return document.documentElement.lang === "ko";
+}
+
+function getPartText(part) {
+  if (isKoLang() && KO_3D.parts[part.id]) {
+    const kp = KO_3D.parts[part.id];
+    return {
+      group: KO_3D.groups[part.group] || part.group,
+      name: kp.name,
+      desc: kp.desc
+    };
+  }
+  return { group: part.group, name: part.name, desc: part.desc };
+}
+
 class IVamosViewer3D {
   constructor(modal) {
     this.modal = modal;
@@ -260,13 +305,17 @@ class IVamosViewer3D {
   _renderPartList() {
     const catalog = MODEL_CATALOG[this.currentVersion];
     if (this.versionSummaryEl) {
-      this.versionSummaryEl.textContent = catalog.summary;
+      this.versionSummaryEl.textContent =
+        isKoLang() && KO_3D.versions[this.currentVersion]
+          ? KO_3D.versions[this.currentVersion]
+          : catalog.summary;
     }
 
     const groups = new Map();
     catalog.parts.forEach((part) => {
-      if (!groups.has(part.group)) groups.set(part.group, []);
-      groups.get(part.group).push(part);
+      const label = getPartText(part).group;
+      if (!groups.has(label)) groups.set(label, []);
+      groups.get(label).push(part);
     });
 
     this.partListEl.innerHTML = "";
@@ -285,16 +334,25 @@ class IVamosViewer3D {
           "aria-pressed",
           this.currentPart && this.currentPart.id === part.id ? "true" : "false"
         );
-        btn.textContent = part.name;
+        btn.textContent = getPartText(part).name;
         btn.addEventListener("click", () => this.selectPart(part));
         this.partListEl.appendChild(btn);
       });
     });
   }
 
+  refreshLanguage() {
+    this._renderPartList();
+    if (this.currentPart && this.captionEl) {
+      const pt = getPartText(this.currentPart);
+      this.captionEl.textContent = `${pt.group} — ${pt.name}: ${pt.desc}`;
+    }
+  }
+
   async selectPart(part) {
     this.currentPart = part;
     const token = ++this.loadToken;
+    const pt = getPartText(part);
 
     this.partListEl.querySelectorAll(".viewer3d-part-btn").forEach((b) => {
       b.setAttribute(
@@ -304,14 +362,14 @@ class IVamosViewer3D {
     });
 
     if (this.captionEl) {
-      this.captionEl.textContent = `${part.group} — ${part.name}: ${part.desc}`;
+      this.captionEl.textContent = `${pt.group} — ${pt.name}: ${pt.desc}`;
     }
     if (this.downloadBtn) {
       this.downloadBtn.href = part.file;
       this.downloadBtn.download = part.file.split("/").pop();
     }
     if (this.statusEl) {
-      this.statusEl.textContent = `Loading ${part.name}...`;
+      this.statusEl.textContent = isKoLang() ? KO_3D.loading(pt.name) : `Loading ${part.name}...`;
       this.statusEl.hidden = false;
     }
 
@@ -333,7 +391,7 @@ class IVamosViewer3D {
     } catch (err) {
       if (token !== this.loadToken) return;
       if (this.statusEl) {
-        this.statusEl.textContent = "Failed to load 3D STL model.";
+        this.statusEl.textContent = isKoLang() ? KO_3D.failed : "Failed to load 3D STL model.";
         this.statusEl.hidden = false;
       }
     }
@@ -416,6 +474,7 @@ class IVamosViewer3D {
   open() {
     this.isOpen = true;
     this._syncTheme();
+    this.refreshLanguage();
     this._resize();
     this._animate();
   }
@@ -442,5 +501,11 @@ export function openIVamos3DViewer(modal) {
 export function closeIVamos3DViewer() {
   if (instance) {
     instance.close();
+  }
+}
+
+export function refreshLanguage() {
+  if (instance) {
+    instance.refreshLanguage();
   }
 }

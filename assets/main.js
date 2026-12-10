@@ -61,17 +61,38 @@
   var themeToggle = document.getElementById("theme-toggle");
   var themeLabel = document.getElementById("theme-label");
 
+  function getUiStrings() {
+    if (window.GK_I18N && typeof window.GK_I18N.ui === "function") {
+      return window.GK_I18N.ui();
+    }
+    return {
+      themeDay: "Day mode",
+      themeNight: "Night mode",
+      themeToNightAria: "Switch to night mode",
+      themeToDayAria: "Switch to day mode",
+      more: "More",
+      less: "Less",
+      emailCopied: "Email copied: ",
+      bibtexCopied: "BibTeX citation copied to clipboard",
+      videoFallback: "Demo Video",
+      filterCount: function (v, t) {
+        return v + " of " + t + " papers";
+      }
+    };
+  }
+
   function applyTheme(theme) {
+    var ui = getUiStrings();
     document.documentElement.setAttribute("data-theme", theme);
     if (themeToggle) {
       themeToggle.setAttribute(
         "aria-label",
-        theme === "dark" ? "Switch to day mode" : "Switch to night mode"
+        theme === "dark" ? ui.themeToDayAria : ui.themeToNightAria
       );
       themeToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
     }
     if (themeLabel) {
-      themeLabel.textContent = theme === "dark" ? "Night mode" : "Day mode";
+      themeLabel.textContent = theme === "dark" ? ui.themeNight : ui.themeDay;
     }
   }
 
@@ -146,9 +167,18 @@
         item.hidden = !nextState;
       });
       btn.setAttribute("aria-expanded", nextState ? "true" : "false");
-      btn.textContent = nextState ? "Less" : "More";
+      var ui = getUiStrings();
+      btn.textContent = nextState ? ui.less : ui.more;
     });
   });
+
+  function refreshExpandButtons() {
+    var ui = getUiStrings();
+    document.querySelectorAll("[data-expand-target]").forEach(function (btn) {
+      var expanded = btn.getAttribute("aria-expanded") === "true";
+      btn.textContent = expanded ? ui.less : ui.more;
+    });
+  }
 
   /* ------------------------------------------------------------------------
      5. Copy Email & Copy BibTeX Buttons
@@ -156,10 +186,8 @@
   var copyEmailBtn = document.getElementById("copy-email-btn");
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener("click", function () {
-      copyToClipboard(
-        copyEmailBtn.getAttribute("data-email") || "kimkunduk@gm.gist.ac.kr",
-        "Email address copied to clipboard"
-      );
+      var addr = copyEmailBtn.getAttribute("data-email") || "kimkunduk@gm.gist.ac.kr";
+      copyToClipboard(addr, getUiStrings().emailCopied + addr);
     });
   }
 
@@ -182,7 +210,7 @@
     btn.addEventListener("click", function () {
       var key = btn.getAttribute("data-bibtex");
       if (BIBTEX[key]) {
-        copyToClipboard(BIBTEX[key], "BibTeX citation copied to clipboard");
+        copyToClipboard(BIBTEX[key], getUiStrings().bibtexCopied);
       }
     });
   });
@@ -293,8 +321,19 @@
 
   function renderMatrixSelection(pillar, stage) {
     var key = pillar + ":" + stage;
-    var info = MATRIX_DATA[key];
-    if (!info || !detailBox) return;
+    var baseInfo = MATRIX_DATA[key];
+    if (!baseInfo || !detailBox) return;
+    var isKo = window.GK_I18N && window.GK_I18N.getLang() === "ko";
+    var koOverride = isKo && window.GK_I18N.koMatrix ? window.GK_I18N.koMatrix[key] : null;
+    var info = koOverride
+      ? {
+          pillar: baseInfo.pillar,
+          kicker: koOverride.kicker,
+          title: koOverride.title,
+          desc: koOverride.desc,
+          refs: koOverride.refs
+        }
+      : baseInfo;
 
     matrixCells.forEach(function (cell) {
       var cPillar = cell.getAttribute("data-pillar");
@@ -390,11 +429,14 @@
   );
   var filterCountEl = document.getElementById("filter-count");
 
+  var activePubFilter = "all";
+
   function applyPubFilter(filter) {
+    activePubFilter = filter || "all";
     var visible = 0;
     pubCards.forEach(function (card) {
       var tags = (card.getAttribute("data-tags") || "").split(/\s+/);
-      var show = filter === "all" || tags.indexOf(filter) !== -1;
+      var show = activePubFilter === "all" || tags.indexOf(activePubFilter) !== -1;
       card.hidden = !show;
       if (show) visible += 1;
     });
@@ -402,12 +444,12 @@
     filterBtns.forEach(function (btn) {
       btn.setAttribute(
         "aria-pressed",
-        btn.getAttribute("data-filter") === filter ? "true" : "false"
+        btn.getAttribute("data-filter") === activePubFilter ? "true" : "false"
       );
     });
 
     if (filterCountEl) {
-      filterCountEl.textContent = visible + " of " + pubCards.length + " papers";
+      filterCountEl.textContent = getUiStrings().filterCount(visible, pubCards.length);
     }
   }
 
@@ -488,11 +530,22 @@
         lastVideoTrigger = btn;
         clearVideoStage();
 
+        var vidId = btn.getAttribute("data-video-id") || "";
+        var ui = getUiStrings();
+        var localizedVideo =
+          vidId && ui.videoMeta && ui.videoMeta[vidId] ? ui.videoMeta[vidId] : null;
+
         if (videoTitle) {
-          videoTitle.textContent = btn.getAttribute("data-video-title") || "Demo Video";
+          videoTitle.textContent =
+            (localizedVideo && localizedVideo.title) ||
+            btn.getAttribute("data-video-title") ||
+            ui.videoFallback;
         }
         if (videoCaption) {
-          videoCaption.textContent = btn.getAttribute("data-video-caption") || "";
+          videoCaption.textContent =
+            (localizedVideo && localizedVideo.caption) ||
+            btn.getAttribute("data-video-caption") ||
+            "";
         }
 
         if (type === "youtube") {
@@ -704,5 +757,26 @@
     revealTargets.forEach(function (el) {
       el.classList.add("is-revealed");
     });
+  }
+  // Sync dynamic widgets whenever language changes & boot i18n
+  if (window.GK_I18N) {
+    window.GK_I18N.onChange(function () {
+      var curTheme =
+        document.documentElement.getAttribute("data-theme") === "dark"
+          ? "dark"
+          : "light";
+      applyTheme(curTheme);
+      refreshExpandButtons();
+      if (matrixCells.length) {
+        renderMatrixSelection(activePillar, activeStage);
+      }
+      if (pubCards.length) {
+        applyPubFilter(activePubFilter);
+      }
+      if (viewer3dModule && typeof viewer3dModule.refreshLanguage === "function") {
+        viewer3dModule.refreshLanguage();
+      }
+    });
+    window.GK_I18N.init();
   }
 })();

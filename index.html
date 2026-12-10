@@ -41,23 +41,34 @@
   ></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
 
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">
         <span class="brand-mark" aria-hidden="true">&#10022;</span>
-        <span>Gyeongdeok Kim</span>
+        <span data-i18n="brand">Gyeongdeok Kim</span>
       </a>
 
       <div class="nav-controls">
         <nav id="primary-nav" class="nav" aria-label="Primary navigation">
-          <a href="#about" aria-current="location">Home</a>
-          <a href="#research">Research</a>
-          <a href="#publications">Publications</a>
-          <a href="#projects">Projects</a>
-          <a href="#honors">Honors</a>
+          <a href="#about" aria-current="location" data-i18n="nav.home">Home</a>
+          <a href="#research" data-i18n="nav.research">Research</a>
+          <a href="#publications" data-i18n="nav.publications">Publications</a>
+          <a href="#projects" data-i18n="nav.projects">Projects</a>
+          <a href="#honors" data-i18n="nav.honors">Honors</a>
         </nav>
+
+        <button
+          id="lang-toggle"
+          class="lang-toggle"
+          type="button"
+          aria-label="한국어로 전환"
+          aria-pressed="false"
+        >
+          <span class="lang-opt is-active" data-lang-opt="en">EN</span>
+          <span class="lang-opt" data-lang-opt="ko">한</span>
+        </button>
 
         <button
           id="theme-toggle"
@@ -103,23 +114,23 @@
         <div class="hero-content">
           <div class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>Visiting Researcher @ UW Make4All Group</span>
+            <span data-i18n="hero.status">Visiting Researcher @ UW Make4All Group</span>
           </div>
 
-          <h1 id="hero-name" class="hero-name">Gyeongdeok Kim</h1>
-          <p class="hero-role">
+          <h1 id="hero-name" class="hero-name" data-i18n="hero.name">Gyeongdeok Kim</h1>
+          <p class="hero-role" data-i18n="hero.role">
             Ph.D. Candidate, GIST (HAMLab) · Visiting Researcher, UW (Make4All)
           </p>
 
           <ul class="tag-list" aria-label="Research interests">
-            <li class="tag">Human–Computer Interaction</li>
-            <li class="tag">Accessibility</li>
-            <li class="tag">Haptics</li>
-            <li class="tag">Multimodal Systems</li>
+            <li class="tag" data-i18n="tag.hci">Human–Computer Interaction</li>
+            <li class="tag" data-i18n="tag.accessibility">Accessibility</li>
+            <li class="tag" data-i18n="tag.haptics">Haptics</li>
+            <li class="tag" data-i18n="tag.multimodal">Multimodal Systems</li>
           </ul>
 
           <div class="bio">
-            <p>
+            <p data-i18n-html="hero.bio1">
               I am a Ph.D. candidate in the Artificial Intelligence Graduate School at the
               Gwangju Institute of Science and Technology (GIST), advised by
               <strong>Dr. Gunhyuk Park</strong> in the Haptic Assistive Media Laboratory
@@ -129,7 +140,7 @@
               at the <strong>University of Washington</strong>, working with
               <strong>Prof. Jennifer Mankoff</strong>.
             </p>
-            <p>
+            <p data-i18n-html="hero.bio2">
               My research lies at the intersection of human–computer interaction, accessibility, and haptics.
               I design and evaluate multimodal assistive systems—including
               <a href="#pub-iscratch">I-Scratch</a> for accessible slide authoring and
@@ -139,7 +150,7 @@
               exploring accessible goalball training tools and prototyping a motor-free
               <a href="https://goalba11y-pitching-machine.kimkunduk.workers.dev/" target="_blank" rel="noopener noreferrer">defensive pitching machine</a>.
             </p>
-            <p>
+            <p data-i18n-html="hero.bio3">
               Feel free to reach out at
               <a href="mailto:kimkunduk@gm.gist.ac.kr">kimkunduk@gm.gist.ac.kr</a>.
             </p>
@@ -158,7 +169,7 @@
                 <line x1="8" y1="13" x2="16" y2="13" />
                 <line x1="8" y1="17" x2="13" y2="17" />
               </svg>
-              <span>Latest CV</span>
+              <span data-i18n="btn.cv">Latest CV</span>
             </a>
 
             <a
@@ -198,7 +209,7 @@
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
               </svg>
-              <span>Copy Email</span>
+              <span data-i18n="btn.copy_email">Copy Email</span>
             </button>
           </div>
         </div>
@@ -220,39 +231,39 @@
       <div class="snapshot-grid reveal" aria-label="Academic background summary">
         <!-- Education -->
         <div class="snapshot-card">
-          <h2 class="snapshot-heading">Education</h2>
+          <h2 class="snapshot-heading" data-i18n="snap.edu.title">Education</h2>
           <ul class="snapshot-list">
             <li class="snapshot-item">
-              <div class="snapshot-org">GIST, South Korea</div>
-              <div class="snapshot-role">Ph.D. Candidate in Human–Computer Interaction (AI Graduate School)</div>
-              <div class="snapshot-period">Sep 2020 – Present</div>
+              <div class="snapshot-org" data-i18n="snap.edu.gist_org">GIST, South Korea</div>
+              <div class="snapshot-role" data-i18n="snap.edu.gist_role">Ph.D. Candidate in Human–Computer Interaction (AI Graduate School)</div>
+              <div class="snapshot-period" data-i18n="snap.edu.gist_period">Sep 2020 – Present</div>
             </li>
             <li class="snapshot-item">
-              <div class="snapshot-org">KOREATECH, South Korea</div>
-              <div class="snapshot-role">B.Sc. in Mechanical Engineering &amp; Computer Science and Engineering</div>
-              <div class="snapshot-period">Feb 2014 – Aug 2020</div>
+              <div class="snapshot-org" data-i18n="snap.edu.ktech_org">KOREATECH, South Korea</div>
+              <div class="snapshot-role" data-i18n="snap.edu.ktech_role">B.Sc. in Mechanical Engineering &amp; Computer Science and Engineering</div>
+              <div class="snapshot-period" data-i18n="snap.edu.ktech_period">Feb 2014 – Aug 2020</div>
             </li>
           </ul>
         </div>
 
         <!-- Research Experience -->
         <div class="snapshot-card">
-          <h2 class="snapshot-heading">Research Experience</h2>
+          <h2 class="snapshot-heading" data-i18n="snap.exp.title">Research Experience</h2>
           <ul id="exp-list" class="snapshot-list">
             <li class="snapshot-item snapshot-item--amber">
-              <div class="snapshot-org">Make4All Group, University of Washington</div>
-              <div class="snapshot-role">Visiting Researcher (Host: Prof. Jennifer Mankoff)</div>
-              <div class="snapshot-period">2026 – Present</div>
+              <div class="snapshot-org" data-i18n="snap.exp.uw_org">Make4All Group, University of Washington</div>
+              <div class="snapshot-role" data-i18n="snap.exp.uw_role">Visiting Researcher (Host: Prof. Jennifer Mankoff)</div>
+              <div class="snapshot-period" data-i18n="snap.exp.uw_period">2026 – Present</div>
             </li>
             <li class="snapshot-item">
-              <div class="snapshot-org">HAMLab, GIST</div>
-              <div class="snapshot-role">Graduate Researcher (Advisor: Prof. Gunhyuk Park)</div>
-              <div class="snapshot-period">Sep 2020 – Present</div>
+              <div class="snapshot-org" data-i18n="snap.exp.gist_org">HAMLab, GIST</div>
+              <div class="snapshot-role" data-i18n="snap.exp.gist_role">Graduate Researcher (Advisor: Prof. Gunhyuk Park)</div>
+              <div class="snapshot-period" data-i18n="snap.exp.gist_period">Sep 2020 – Present</div>
             </li>
             <li class="snapshot-item snapshot-item--teal is-extra" hidden>
-              <div class="snapshot-org">Smart Media Research Group, ETRI</div>
-              <div class="snapshot-role">Student Intern — Crime risk visualization (published at IEEE ICTC '20)</div>
-              <div class="snapshot-period">Jul 2019 – Aug 2019</div>
+              <div class="snapshot-org" data-i18n="snap.exp.etri_org">Smart Media Research Group, ETRI</div>
+              <div class="snapshot-role" data-i18n="snap.exp.etri_role">Student Intern — Crime risk visualization (published at IEEE ICTC '20)</div>
+              <div class="snapshot-period" data-i18n="snap.exp.etri_period">Jul 2019 – Aug 2019</div>
             </li>
           </ul>
           <button
@@ -267,28 +278,28 @@
 
         <!-- Mentoring & Recent News -->
         <div class="snapshot-card">
-          <h2 class="snapshot-heading">Recent Highlights</h2>
+          <h2 class="snapshot-heading" data-i18n="snap.news.title">Recent Highlights</h2>
           <ul id="highlight-list" class="snapshot-list">
             <li class="snapshot-item snapshot-item--amber">
-              <div class="snapshot-org">Goalba11y Co-Design &amp; Launcher @ UW Seattle</div>
-              <div class="snapshot-role">
+              <div class="snapshot-org" data-i18n="snap.news.goalball_org">Goalba11y Co-Design &amp; Launcher @ UW Seattle</div>
+              <div class="snapshot-role" data-i18n-html="snap.news.goalball_role">
                 Participatory goalball co-design (<a href="https://goalba11y-codesign.kimkunduk.workers.dev/" target="_blank" rel="noopener noreferrer">Co-Design Portal</a>)
                 &amp; motor-free pitching machine (<a href="https://goalba11y-pitching-machine.kimkunduk.workers.dev/" target="_blank" rel="noopener noreferrer">Launcher Hub</a>)
               </div>
-              <div class="snapshot-period">Dec 2026 – Mar 2027</div>
+              <div class="snapshot-period" data-i18n="snap.news.goalball_period">Dec 2026 – Mar 2027</div>
             </li>
             <li class="snapshot-item">
-              <div class="snapshot-org">Goalball Training Study Preprint</div>
-              <div class="snapshot-role">
+              <div class="snapshot-org" data-i18n="snap.news.preprint_org">Goalball Training Study Preprint</div>
+              <div class="snapshot-role" data-i18n-html="snap.news.preprint_role">
                 Empirical study with 18 players &amp; 12 coaches on
                 <a href="https://arxiv.org/abs/2610.19160" target="_blank" rel="noopener noreferrer">arXiv:2610.19160</a>
               </div>
-              <div class="snapshot-period">Oct 2026</div>
+              <div class="snapshot-period" data-i18n="snap.news.preprint_period">Oct 2026</div>
             </li>
             <li class="snapshot-item snapshot-item--teal is-extra" hidden>
-              <div class="snapshot-org">ACM CHI '26 &amp; IEEE ToH Best Paper</div>
-              <div class="snapshot-role">I-VAMOS (CHI '26), VibNet Best Paper Award (IEEE ToH), &amp; I-Scratch (CHI '25)</div>
-              <div class="snapshot-period">2025 – 2026</div>
+              <div class="snapshot-org" data-i18n="snap.news.chi_org">ACM CHI '26 &amp; IEEE ToH Best Paper</div>
+              <div class="snapshot-role" data-i18n="snap.news.chi_role">I-VAMOS (CHI '26), VibNet Best Paper Award (IEEE ToH), &amp; I-Scratch (CHI '25)</div>
+              <div class="snapshot-period" data-i18n="snap.news.chi_period">2025 – 2026</div>
             </li>
           </ul>
           <button
@@ -305,22 +316,22 @@
 
     <!-- Interactive Research Framework -->
     <section id="research" class="section reveal" aria-labelledby="research-heading">
-      <p class="section-eyebrow">A Research Program Around Independent Access</p>
+      <p class="section-eyebrow" data-i18n="research.eyebrow">A Research Program Around Independent Access</p>
       <div class="section-header">
-        <h2 id="research-heading" class="section-title">Research Vision</h2>
+        <h2 id="research-heading" class="section-title" data-i18n="research.title">Research Vision</h2>
       </div>
 
       <div class="vision-banner">
-        <span class="vision-pill">Multimodal Independence</span>
-        <p class="vision-quote">
+        <span class="vision-pill" data-i18n="research.pill">Multimodal Independence</span>
+        <p class="vision-quote" data-i18n="research.quote">
           Assistive systems should translate visual and spatial information into tactile and auditory cues—empowering blind and visually impaired users to act independently without compromising privacy or real-world norms.
         </p>
       </div>
 
       <div class="matrix-shell">
         <div class="matrix-topbar">
-          <span>Each domain progresses through the same human-centered research loop.</span>
-          <span class="matrix-hint">Select a domain, stage, or card to inspect linked works</span>
+          <span data-i18n="matrix.topbar_left">Each domain progresses through the same human-centered research loop.</span>
+          <span class="matrix-hint" data-i18n="matrix.topbar_hint">Select a domain, stage, or card to inspect linked works</span>
         </div>
 
         <div class="matrix-columns" role="group" aria-label="Research stages">
@@ -328,22 +339,22 @@
           <button class="matrix-col-btn" type="button" data-stage="understand" aria-pressed="false">
             <span class="step-num" aria-hidden="true">1</span>
             <span>
-              <span class="matrix-col-title">Understand</span>
-              <span class="matrix-col-sub">barriers · psychophysics · practice</span>
+              <span class="matrix-col-title" data-i18n="matrix.col1_title">Understand</span>
+              <span class="matrix-col-sub" data-i18n="matrix.col1_sub">barriers · psychophysics · practice</span>
             </span>
           </button>
           <button class="matrix-col-btn" type="button" data-stage="build" aria-pressed="true">
             <span class="step-num" aria-hidden="true">2</span>
             <span>
-              <span class="matrix-col-title">Build</span>
-              <span class="matrix-col-sub">haptic · audio · hardware · ML</span>
+              <span class="matrix-col-title" data-i18n="matrix.col2_title">Build</span>
+              <span class="matrix-col-sub" data-i18n="matrix.col2_sub">haptic · audio · hardware · ML</span>
             </span>
           </button>
           <button class="matrix-col-btn" type="button" data-stage="evaluate" aria-pressed="false">
             <span class="step-num" aria-hidden="true">3</span>
             <span>
-              <span class="matrix-col-title">Evaluate</span>
-              <span class="matrix-col-sub">autonomy · privacy · real-world fit</span>
+              <span class="matrix-col-title" data-i18n="matrix.col3_title">Evaluate</span>
+              <span class="matrix-col-sub" data-i18n="matrix.col3_sub">autonomy · privacy · real-world fit</span>
             </span>
           </button>
         </div>
@@ -354,21 +365,21 @@
             <button class="matrix-row-btn" type="button" data-pillar="accessibility" aria-pressed="true">
               <span class="row-idx" aria-hidden="true">01</span>
               <span>
-                <span class="row-name">Accessibility</span>
-                <span class="row-sub">Civic, creative &amp; sports access</span>
+                <span class="row-name" data-i18n="matrix.row1_name">Accessibility</span>
+                <span class="row-sub" data-i18n="matrix.row1_sub">Civic, creative &amp; sports access</span>
               </span>
             </button>
             <button class="matrix-cell" type="button" data-pillar="accessibility" data-stage="understand" aria-pressed="false">
-              <span class="cell-stage">1. Understand</span>
-              Barriers &amp; Practice
+              <span class="cell-stage" data-i18n="matrix.cell_stage_1">1. Understand</span>
+              <span data-i18n="matrix.cell_a1">Barriers &amp; Practice</span>
             </button>
             <button class="matrix-cell" type="button" data-pillar="accessibility" data-stage="build" aria-pressed="true">
-              <span class="cell-stage">2. Build</span>
-              Accessible Systems
+              <span class="cell-stage" data-i18n="matrix.cell_stage_2">2. Build</span>
+              <span data-i18n="matrix.cell_a2">Accessible Systems</span>
             </button>
             <button class="matrix-cell" type="button" data-pillar="accessibility" data-stage="evaluate" aria-pressed="false">
-              <span class="cell-stage">3. Evaluate</span>
-              Autonomy &amp; Field Fit
+              <span class="cell-stage" data-i18n="matrix.cell_stage_3">3. Evaluate</span>
+              <span data-i18n="matrix.cell_a3">Autonomy &amp; Field Fit</span>
             </button>
           </div>
 
@@ -377,21 +388,21 @@
             <button class="matrix-row-btn" type="button" data-pillar="haptics" aria-pressed="false">
               <span class="row-idx" aria-hidden="true">02</span>
               <span>
-                <span class="row-name">Haptics</span>
-                <span class="row-sub">Perception &amp; tactile rendering</span>
+                <span class="row-name" data-i18n="matrix.row2_name">Haptics</span>
+                <span class="row-sub" data-i18n="matrix.row2_sub">Perception &amp; tactile rendering</span>
               </span>
             </button>
             <button class="matrix-cell" type="button" data-pillar="haptics" data-stage="understand" aria-pressed="false">
-              <span class="cell-stage">1. Understand</span>
-              Tacton Psychophysics
+              <span class="cell-stage" data-i18n="matrix.cell_stage_1">1. Understand</span>
+              <span data-i18n="matrix.cell_h1">Tacton Psychophysics</span>
             </button>
             <button class="matrix-cell" type="button" data-pillar="haptics" data-stage="build" aria-pressed="false">
-              <span class="cell-stage">2. Build</span>
-              VibNet &amp; Force-Vibration
+              <span class="cell-stage" data-i18n="matrix.cell_stage_2">2. Build</span>
+              <span data-i18n="matrix.cell_h2">VibNet &amp; Force-Vibration</span>
             </button>
             <button class="matrix-cell" type="button" data-pillar="haptics" data-stage="evaluate" aria-pressed="false">
-              <span class="cell-stage">3. Evaluate</span>
-              Cross-Context Fidelity
+              <span class="cell-stage" data-i18n="matrix.cell_stage_3">3. Evaluate</span>
+              <span data-i18n="matrix.cell_h3">Cross-Context Fidelity</span>
             </button>
           </div>
         </div>
@@ -412,28 +423,28 @@
 
     <!-- Publications -->
     <section id="publications" class="section reveal" aria-labelledby="publications-heading">
-      <p class="section-eyebrow">Peer-Reviewed Papers &amp; Preprints</p>
+      <p class="section-eyebrow" data-i18n="pubs.eyebrow">Peer-Reviewed Papers &amp; Preprints</p>
       <div class="section-header">
-        <h2 id="publications-heading" class="section-title">Publications</h2>
+        <h2 id="publications-heading" class="section-title" data-i18n="pubs.title">Publications</h2>
         <a
           class="section-link"
           href="https://scholar.google.com/citations?user=O0pzcoQAAAAJ&amp;hl=en"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span>Full list on Google Scholar &nearr;</span>
+          <span data-i18n="pubs.scholar">Full list on Google Scholar &nearr;</span>
         </a>
       </div>
 
       <!-- Filter Bar -->
       <div class="filter-bar" role="region" aria-label="Filter publications">
         <div class="filter-pills">
-          <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-pill" type="button" data-filter="first-author" aria-pressed="false">1st Author</button>
-          <button class="filter-pill" type="button" data-filter="accessibility" aria-pressed="false">Accessibility</button>
-          <button class="filter-pill" type="button" data-filter="haptics" aria-pressed="false">Haptics</button>
-          <button class="filter-pill" type="button" data-filter="demo" aria-pressed="false">With Demo Video</button>
-          <button class="filter-pill" type="button" data-filter="award" aria-pressed="false">Award</button>
+          <button class="filter-pill" type="button" data-filter="all" aria-pressed="true" data-i18n="filter.all">All</button>
+          <button class="filter-pill" type="button" data-filter="first-author" aria-pressed="false" data-i18n="filter.first">1st Author</button>
+          <button class="filter-pill" type="button" data-filter="accessibility" aria-pressed="false" data-i18n="filter.access">Accessibility</button>
+          <button class="filter-pill" type="button" data-filter="haptics" aria-pressed="false" data-i18n="filter.haptics">Haptics</button>
+          <button class="filter-pill" type="button" data-filter="demo" aria-pressed="false" data-i18n="filter.demo">With Demo Video</button>
+          <button class="filter-pill" type="button" data-filter="award" aria-pressed="false" data-i18n="filter.award">Award</button>
         </div>
         <span id="filter-count" class="filter-count" aria-live="polite">6 of 6 papers</span>
       </div>
@@ -447,15 +458,15 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span class="visual-kicker">Accessibility · Goalball Preprint</span>
-            <span class="visual-stat">18 Players &amp; 12 Coaches across 7 Teams</span>
-            <span class="visual-sub">Explore the Goalba11y Co-Design Portal &nearr;</span>
+            <span class="visual-kicker" data-i18n="pub.goalball_kicker">Accessibility · Goalball Preprint</span>
+            <span class="visual-stat" data-i18n="pub.goalball_stat">18 Players &amp; 12 Coaches across 7 Teams</span>
+            <span class="visual-sub" data-i18n="pub.goalball_sub">Explore the Goalba11y Co-Design Portal &nearr;</span>
           </a>
           <div class="pub-body">
             <div class="badge-row">
               <span class="pub-id">[P.1]</span>
               <span class="badge badge-venue">arXiv '26</span>
-              <span class="badge badge-neutral">Preprint</span>
+              <span class="badge badge-neutral" data-i18n="badge.preprint">Preprint</span>
             </div>
             <h3 class="pub-title">
               <a href="https://arxiv.org/abs/2610.19160" target="_blank" rel="noopener noreferrer">
@@ -484,7 +495,7 @@
                   <circle cx="12" cy="12" r="10" />
                   <path d="M12 16v-4" /><path d="M12 8h.01" />
                 </svg>
-                <span>Goalba11y Co-Design Portal &nearr;</span>
+                <span data-i18n="pub.btn_portal">Goalba11y Co-Design Portal &nearr;</span>
               </a>
               <button class="action-pill" type="button" data-bibtex="pub-goalball">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -511,13 +522,13 @@
               alt="Overview diagram comparing existing voting methods with I-VAMOS, an offline multimodal voting system with visual enhancement, auditory guidance, and a spring-loaded stamp"
               loading="lazy"
             />
-            <span class="thumb-zoom-hint" aria-hidden="true">Zoom</span>
+            <span class="thumb-zoom-hint" aria-hidden="true" data-i18n="pub.zoom">Zoom</span>
           </button>
           <div class="pub-body">
             <div class="badge-row">
               <span class="pub-id">[C.1]</span>
               <span class="badge badge-venue">CHI '26</span>
-              <span class="badge badge-neutral">Full Paper</span>
+              <span class="badge badge-neutral" data-i18n="badge.full_paper">Full Paper</span>
             </div>
             <h3 class="pub-title">
               <a href="https://dl.acm.org/doi/10.1145/3772318.3791336" target="_blank" rel="noopener noreferrer">
@@ -534,6 +545,7 @@
               <button
                 class="action-pill action-pill--demo"
                 type="button"
+                data-video-id="i-vamos"
                 data-video-src="https://pub-9790b0a8e5d44a96b5f2bbdb3fff6254.r2.dev/i-vamos.mp4"
                 data-video-title="I-VAMOS (CHI '26) — Demo Video"
                 data-video-caption="Introducing I-VAMOS alongside a real-world demonstration of offline multimodal ballot reading and voting guidance."
@@ -541,7 +553,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="6 4 20 12 6 20 6 4" />
                 </svg>
-                <span>Play Demo</span>
+                <span data-i18n="pub.btn_demo">Play Demo</span>
               </button>
               <a
                 class="action-pill"
@@ -553,7 +565,7 @@
                   <polyline points="16 18 22 12 16 6" />
                   <polyline points="8 6 2 12 8 18" />
                 </svg>
-                <span>GitHub Code</span>
+                <span data-i18n="pub.btn_code">GitHub Code</span>
               </a>
               <a class="action-pill" href="https://dl.acm.org/doi/10.1145/3772318.3791336" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -572,7 +584,7 @@
                   <path d="m2 17 10 5 10-5" />
                   <path d="m2 12 10 5 10-5" />
                 </svg>
-                <span>3D Models (Interactive)</span>
+                <span data-i18n="pub.btn_3d">3D Models (Interactive)</span>
               </button>
               <button class="action-pill" type="button" data-bibtex="pub-ivamos">
                 <span>BibTeX</span>
@@ -595,13 +607,13 @@
               alt="System architecture of I-Scratch linking tactile input, keyboard input, voice guidance, and an AI assistant with PowerPoint for accessible slide editing"
               loading="lazy"
             />
-            <span class="thumb-zoom-hint" aria-hidden="true">Zoom</span>
+            <span class="thumb-zoom-hint" aria-hidden="true" data-i18n="pub.zoom">Zoom</span>
           </button>
           <div class="pub-body">
             <div class="badge-row">
               <span class="pub-id">[C.2]</span>
               <span class="badge badge-venue">CHI '25</span>
-              <span class="badge badge-neutral">Full Paper</span>
+              <span class="badge badge-neutral" data-i18n="badge.full_paper">Full Paper</span>
             </div>
             <h3 class="pub-title">
               <a href="https://dl.acm.org/doi/full/10.1145/3706598.3713553" target="_blank" rel="noopener noreferrer">
@@ -618,6 +630,7 @@
               <button
                 class="action-pill action-pill--demo"
                 type="button"
+                data-video-id="i-scratch"
                 data-video-src="https://pub-9790b0a8e5d44a96b5f2bbdb3fff6254.r2.dev/i-scratch.mp4"
                 data-video-title="I-Scratch (CHI '25) — Demo Video"
                 data-video-caption="Practical demonstration of independent PowerPoint slide creation using DotPad 320 tactile graphics, voice guidance, and AI assistance."
@@ -625,7 +638,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="6 4 20 12 6 20 6 4" />
                 </svg>
-                <span>Play Demo</span>
+                <span data-i18n="pub.btn_demo">Play Demo</span>
               </button>
               <a
                 class="action-pill"
@@ -637,7 +650,7 @@
                   <polyline points="16 18 22 12 16 6" />
                   <polyline points="8 6 2 12 8 18" />
                 </svg>
-                <span>GitHub Code</span>
+                <span data-i18n="pub.btn_code">GitHub Code</span>
               </a>
               <a class="action-pill" href="https://dl.acm.org/doi/full/10.1145/3706598.3713553" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -652,7 +665,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>Supplemental</span>
+                <span data-i18n="pub.btn_suppl">Supplemental</span>
               </a>
               <button class="action-pill" type="button" data-bibtex="pub-iscratch">
                 <span>BibTeX</span>
@@ -675,7 +688,7 @@
               alt="Biomimetic framework diagram showing haptic data augmentation, mechanoreceptive processing, and VibNet predicting roughness, valence, and arousal ratings"
               loading="lazy"
             />
-            <span class="thumb-zoom-hint" aria-hidden="true">Zoom</span>
+            <span class="thumb-zoom-hint" aria-hidden="true" data-i18n="pub.zoom">Zoom</span>
           </button>
           <div class="pub-body">
             <div class="badge-row">
@@ -690,7 +703,7 @@
                   <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
                   <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
                 </svg>
-                <span>Best Paper Award</span>
+                <span data-i18n="badge.best_paper">Best Paper Award</span>
               </span>
             </div>
             <h3 class="pub-title">
@@ -727,13 +740,13 @@
               alt="Comparison diagram of controlled laboratory versus uncontrolled crowdsourced studies evaluating emotional and sensory ratings of vibration Tactons"
               loading="lazy"
             />
-            <span class="thumb-zoom-hint" aria-hidden="true">Zoom</span>
+            <span class="thumb-zoom-hint" aria-hidden="true" data-i18n="pub.zoom">Zoom</span>
           </button>
           <div class="pub-body">
             <div class="badge-row">
               <span class="pub-id">[J.2]</span>
               <span class="badge badge-venue">IJHCS '25</span>
-              <span class="badge badge-neutral">Journal Article</span>
+              <span class="badge badge-neutral" data-i18n="badge.journal">Journal Article</span>
             </div>
             <h3 class="pub-title">
               <a href="https://www.sciencedirect.com/science/article/pii/S1071581925000035" target="_blank" rel="noopener noreferrer">
@@ -769,13 +782,13 @@
               alt="Pipeline diagram and GIS crime map visualizations comparing point, area, 2D histogram, and kernel density estimation bandwidth methods"
               loading="lazy"
             />
-            <span class="thumb-zoom-hint" aria-hidden="true">Zoom</span>
+            <span class="thumb-zoom-hint" aria-hidden="true" data-i18n="pub.zoom">Zoom</span>
           </button>
           <div class="pub-body">
             <div class="badge-row">
               <span class="pub-id">[C.3]</span>
               <span class="badge badge-venue">ICTC '20</span>
-              <span class="badge badge-neutral">Conference Paper</span>
+              <span class="badge badge-neutral" data-i18n="badge.conf">Conference Paper</span>
             </div>
             <h3 class="pub-title">
               <a href="https://ieeexplore.ieee.org/abstract/document/9289633" target="_blank" rel="noopener noreferrer">
@@ -801,23 +814,23 @@
 
     <!-- Featured Projects & Patents -->
     <section id="projects" class="section reveal" aria-labelledby="projects-heading">
-      <p class="section-eyebrow">Systems, Fieldwork, Prototypes &amp; Intellectual Property</p>
+      <p class="section-eyebrow" data-i18n="proj.eyebrow">Systems, Fieldwork, Prototypes &amp; Intellectual Property</p>
       <div class="section-header">
-        <h2 id="projects-heading" class="section-title">Projects, Prototypes &amp; Patents</h2>
+        <h2 id="projects-heading" class="section-title" data-i18n="proj.title">Projects, Prototypes &amp; Patents</h2>
       </div>
 
-      <h3 class="subsection-heading" style="margin-top: 0;">Active &amp; Funded Research</h3>
+      <h3 class="subsection-heading" style="margin-top: 0;" data-i18n="proj.active_heading">Active &amp; Funded Research</h3>
       <div class="projects-grid">
         <article id="proj-goalball" class="project-card">
           <div class="badge-row">
-            <span class="badge badge-status">Active · UW Make4All × GIST</span>
-            <span class="badge badge-neutral">Accessibility · Goalball</span>
+            <span class="badge badge-status" data-i18n="proj.goalball.badge1">Active · UW Make4All × GIST</span>
+            <span class="badge badge-neutral" data-i18n="proj.goalball.badge2">Accessibility · Goalball</span>
           </div>
-          <h3 class="project-title">Goalba11y: Accessible Goalball Training &amp; Hardware</h3>
-          <p class="project-desc">
+          <h3 class="project-title" data-i18n="proj.goalball.title">Goalba11y: Accessible Goalball Training &amp; Hardware</h3>
+          <p class="project-desc" data-i18n="proj.goalball.desc">
             Field study with 18 players and 12 coaches across 7 Korean teams, participatory co-design of accessible training tools, and a motor-free defensive pitching machine prototype at UW Seattle.
           </p>
-          <p class="project-meta">UW Make4All × GIST · Co-Design &amp; Motor-Free Pitching Machine</p>
+          <p class="project-meta" data-i18n="proj.goalball.meta">UW Make4All × GIST · Co-Design &amp; Motor-Free Pitching Machine</p>
           <div class="project-footer action-row">
             <a
               class="action-pill action-pill--demo"
@@ -825,7 +838,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>Co-Design Portal &nearr;</span>
+              <span data-i18n="proj.goalball.btn_portal">Co-Design Portal &nearr;</span>
             </a>
             <a
               class="action-pill"
@@ -833,7 +846,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>Prototype Hub &nearr;</span>
+              <span data-i18n="proj.goalball.btn_hub">Prototype Hub &nearr;</span>
             </a>
           </div>
         </article>
@@ -841,13 +854,13 @@
         <article id="proj-dental" class="project-card">
           <div class="badge-row">
             <span class="badge badge-venue">2021 – 2025</span>
-            <span class="badge badge-neutral">Haptics &amp; XR</span>
+            <span class="badge badge-neutral" data-i18n="proj.dental.badge2">Haptics &amp; XR</span>
           </div>
-          <h3 class="project-title">Hyper-realistic Dental Training Simulator Using Digital Twin and AI/XR</h3>
-          <p class="project-desc">
+          <h3 class="project-title" data-i18n="proj.dental.title">Hyper-realistic Dental Training Simulator Using Digital Twin and AI/XR</h3>
+          <p class="project-desc" data-i18n="proj.dental.desc">
             CHAI3D haptic rendering library for Phantom Touch X on voxel-based 3D teeth, paired with a vibrotactile library for realistic dental training simulation.
           </p>
-          <p class="project-meta">KMDF Grant · C++ / CHAI3D / Phantom Touch X</p>
+          <p class="project-meta" data-i18n="proj.dental.meta">KMDF Grant · C++ / CHAI3D / Phantom Touch X</p>
           <div class="project-footer action-row">
             <a
               class="action-pill"
@@ -860,26 +873,26 @@
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
-              <span>GitHub (Private · Commercialization)</span>
+              <span data-i18n="proj.dental.btn_github">GitHub (Private · Commercialization)</span>
             </a>
             <a class="action-pill" href="#patent-haptic">
-              <span>Related Patent [Pat.1]</span>
+              <span data-i18n="proj.dental.btn_patent">Related Patent [Pat.1]</span>
             </a>
           </div>
         </article>
       </div>
 
-      <h3 id="prototypes" class="subsection-heading">Exploratory Prototypes</h3>
-      <p class="subsection-note">
+      <h3 id="prototypes" class="subsection-heading" data-i18n="proj.proto_heading">Exploratory Prototypes</h3>
+      <p class="subsection-note" data-i18n="proj.proto_note">
         Early-stage prototypes explored separately from published papers and active research.
       </p>
       <div class="prototypes-grid">
         <article id="proj-drawing" class="project-card project-card--exploratory">
           <div class="badge-row">
-            <span class="badge badge-neutral">2023 · Force Feedback</span>
+            <span class="badge badge-neutral" data-i18n="proj.drawing.badge">2023 · Force Feedback</span>
           </div>
-          <h4 class="project-title">Force-Feedback Non-Visual Drawing</h4>
-          <p class="project-desc">
+          <h4 class="project-title" data-i18n="proj.drawing.title">Force-Feedback Non-Visual Drawing</h4>
+          <p class="project-desc" data-i18n="proj.drawing.desc">
             CHAI3D and Phantom Touch X prototype exploring pivot-based pulling forces for polygon drawing and engraved voxel edge exploration.
           </p>
           <p class="project-meta">CHAI3D / Phantom Touch X</p>
@@ -887,6 +900,7 @@
             <button
               class="action-pill action-pill--demo"
               type="button"
+              data-video-id="drawing-polygon"
               data-video-src="assets/media/haptic-drawing-polygon.mp4"
               data-video-title="Force-Feedback Non-Visual Drawing — Polygon Guidance Demo"
               data-video-caption="CHAI3D + Phantom Touch X prototype: placing corner pivots and drawing a square guided by real-time pulling forces."
@@ -894,11 +908,12 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="6 4 20 12 6 20 6 4" />
               </svg>
-              <span>Polygon</span>
+              <span data-i18n="proj.drawing.btn_poly">Polygon</span>
             </button>
             <button
               class="action-pill"
               type="button"
+              data-video-id="drawing-edge"
               data-video-src="assets/media/haptic-drawing-explore.mp4"
               data-video-title="Force-Feedback Non-Visual Drawing — Edge Exploration Demo"
               data-video-caption="Engraved voxel edge-exploration mode for tracing drawn boundaries with haptic guidance."
@@ -906,7 +921,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="6 4 20 12 6 20 6 4" />
               </svg>
-              <span>Edge</span>
+              <span data-i18n="proj.drawing.btn_edge">Edge</span>
             </button>
             <a
               class="action-pill"
@@ -925,10 +940,10 @@
 
         <article id="proj-haptalk" class="project-card project-card--exploratory">
           <div class="badge-row">
-            <span class="badge badge-neutral">Haptics × Accessibility</span>
+            <span class="badge badge-neutral" data-i18n="proj.haptalk.badge">Haptics × Accessibility</span>
           </div>
-          <h4 class="project-title">HapTalk: Vibration Pattern Editor</h4>
-          <p class="project-desc">
+          <h4 class="project-title" data-i18n="proj.haptalk.title">HapTalk: Vibration Pattern Editor</h4>
+          <p class="project-desc" data-i18n="proj.haptalk.desc">
             Screen-reader-accessible conversational editor for blind users to design vibrotactile patterns via text or voice with VibViz, HapticGen, and NI-DAQ.
           </p>
           <p class="project-meta">GIST × ASU · Streamlit / GPT-4o / NI-DAQ</p>
@@ -943,20 +958,20 @@
                 <polyline points="16 18 22 12 16 6" />
                 <polyline points="8 6 2 12 8 18" />
               </svg>
-              <span>GitHub Code</span>
+              <span data-i18n="pub.btn_code">GitHub Code</span>
             </a>
           </div>
         </article>
 
         <article id="proj-ipresenter" class="project-card project-card--exploratory">
           <div class="badge-row">
-            <span class="badge badge-neutral">Follow-up to I-Scratch</span>
+            <span class="badge badge-neutral" data-i18n="proj.ipresenter.badge">Follow-up to I-Scratch</span>
           </div>
-          <h4 class="project-title">I-Presenter: Presentation Assistant</h4>
-          <p class="project-desc">
+          <h4 class="project-title" data-i18n="proj.ipresenter.title">I-Presenter: Presentation Assistant</h4>
+          <p class="project-desc" data-i18n="proj.ipresenter.desc">
             Formative concept supporting blind presenters through rehearsal key-message checks, speech pacing feedback, and Q&amp;A slide navigation.
           </p>
-          <p class="project-meta">2024 – 2025 · Formative Design</p>
+          <p class="project-meta" data-i18n="proj.ipresenter.meta">2024 – 2025 · Formative Design</p>
           <div class="project-footer action-row">
             <a class="action-pill" href="#pub-iscratch">
               <span>I-Scratch [C.2]</span>
@@ -965,12 +980,12 @@
         </article>
       </div>
 
-      <h3 class="subsection-heading">Patents</h3>
+      <h3 class="subsection-heading" data-i18n="proj.patents_heading">Patents</h3>
       <article id="patent-haptic" class="patent-card">
         <div class="badge-row">
           <span class="pub-id">[Pat.1]</span>
-          <span class="badge badge-status">KR Granted</span>
-          <span class="badge badge-neutral">US Pending</span>
+          <span class="badge badge-status" data-i18n="patent.kr">KR Granted</span>
+          <span class="badge badge-neutral" data-i18n="patent.us">US Pending</span>
         </div>
         <h4 class="patent-title">
           <a href="https://patents.google.com/patent/US20240108977A1/en?oq=18%2f478%2c769" target="_blank" rel="noopener noreferrer">
@@ -980,7 +995,7 @@
         <p class="pub-authors">
           Gunhyuk Park, <span class="author-self">Gyeongdeok Kim</span>, Donghyeon Kim, Bongsoo Kim, Sungho Kim
         </p>
-        <p class="patent-meta">
+        <p class="patent-meta" data-i18n="patent.meta">
           Korea Patent KR102885148B1 (Granted) · U.S. Patent Application US20240108977A1 (Published Apr. 4, 2024; Pending)
         </p>
       </article>
@@ -988,58 +1003,58 @@
 
     <!-- Honors, Scholarships & Mentoring -->
     <section id="honors" class="section reveal" aria-labelledby="honors-heading">
-      <p class="section-eyebrow">Recognition &amp; Service</p>
+      <p class="section-eyebrow" data-i18n="honors.eyebrow">Recognition &amp; Service</p>
       <div class="section-header">
-        <h2 id="honors-heading" class="section-title">Honors, Scholarships &amp; Mentoring</h2>
+        <h2 id="honors-heading" class="section-title" data-i18n="honors.title">Honors, Scholarships &amp; Mentoring</h2>
       </div>
 
       <div class="records-grid">
         <div>
-          <h3 class="record-group-title">Awards &amp; Scholarships</h3>
+          <h3 class="record-group-title" data-i18n="honors.awards_heading">Awards &amp; Scholarships</h3>
           <ul class="record-list">
             <li class="record-item">
               <span class="record-period">2025</span>
               <div>
-                <div class="record-title">
+                <div class="record-title" data-i18n-html="honors.a1_title">
                   IEEE ToH Best Paper Award <span class="record-note">(~0.5k USD)</span>
                 </div>
-                <div class="record-meta">IEEE Transactions on Haptics</div>
+                <div class="record-meta" data-i18n="honors.a1_meta">IEEE Transactions on Haptics</div>
               </div>
             </li>
             <li class="record-item">
               <span class="record-period">2025</span>
               <div>
-                <div class="record-title">
+                <div class="record-title" data-i18n-html="honors.a2_title">
                   Research Achievement Scholarship <span class="record-note">(~0.5k USD)</span>
                 </div>
-                <div class="record-meta">Gwangju Institute of Science and Technology (GIST)</div>
+                <div class="record-meta" data-i18n="honors.a2_meta">Gwangju Institute of Science and Technology (GIST)</div>
               </div>
             </li>
             <li class="record-item">
-              <span class="record-period">2020 – Present</span>
+              <span class="record-period" data-i18n="honors.a3_period">2020 – Present</span>
               <div>
-                <div class="record-title">Full GIST Sponsored Scholarship</div>
-                <div class="record-meta">Gwangju Institute of Science and Technology (GIST)</div>
+                <div class="record-title" data-i18n="honors.a3_title">Full GIST Sponsored Scholarship</div>
+                <div class="record-meta" data-i18n="honors.a3_meta">Gwangju Institute of Science and Technology (GIST)</div>
               </div>
             </li>
             <li class="record-item">
               <span class="record-period">2014, 2017 – 2019</span>
               <div>
-                <div class="record-title">National Science &amp; Technology Scholarship</div>
-                <div class="record-meta">Korea Student Aid Foundation (KOSAF)</div>
+                <div class="record-title" data-i18n="honors.a4_title">National Science &amp; Technology Scholarship</div>
+                <div class="record-meta" data-i18n="honors.a4_meta">Korea Student Aid Foundation (KOSAF)</div>
               </div>
             </li>
           </ul>
         </div>
 
         <div id="mentoring">
-          <h3 class="record-group-title">Mentoring</h3>
+          <h3 class="record-group-title" data-i18n="honors.mentoring_heading">Mentoring</h3>
           <ul class="record-list">
             <li class="record-item">
-              <span class="record-period">Dec 2025 – Present</span>
+              <span class="record-period" data-i18n="honors.m1_period">Dec 2025 – Present</span>
               <div>
-                <div class="record-title">Junhyeok Jang</div>
-                <div class="record-meta">Research Mentoring · Co-author on Goalball study (arXiv '26)</div>
+                <div class="record-title" data-i18n="honors.m1_name">Junhyeok Jang</div>
+                <div class="record-meta" data-i18n="honors.m1_meta">Research Mentoring · Co-author on Goalball study (arXiv '26)</div>
               </div>
             </li>
           </ul>
@@ -1050,13 +1065,13 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>&copy; 2026 Gyeongdeok Kim</span>
+      <span data-i18n="footer.copy">&copy; 2026 Gyeongdeok Kim</span>
       <div class="footer-links">
-        <a href="mailto:kimkunduk@gm.gist.ac.kr">Email</a>
+        <a href="mailto:kimkunduk@gm.gist.ac.kr" data-i18n="footer.email">Email</a>
         <a href="https://github.com/kkd1897" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://scholar.google.com/citations?user=O0pzcoQAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
         <a href="https://www.linkedin.com/in/gyeongdeok-kim-16a871287" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="#top">Back to top &uarr;</a>
+        <a href="#top" data-i18n="footer.top">Back to top &uarr;</a>
       </div>
     </div>
   </footer>
@@ -1065,7 +1080,7 @@
   <dialog id="figure-lightbox" class="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-inner">
       <div class="lightbox-header">
-        <h3 id="lightbox-title" class="lightbox-title">Publication Figure</h3>
+        <h3 id="lightbox-title" class="lightbox-title" data-i18n="modal.figure">Publication Figure</h3>
         <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close figure preview">&times;</button>
       </div>
       <div class="lightbox-stage">
@@ -1079,7 +1094,7 @@
   <dialog id="video-modal" class="lightbox" aria-labelledby="video-modal-title">
     <div class="lightbox-inner">
       <div class="lightbox-header">
-        <h3 id="video-modal-title" class="lightbox-title">Demo Video</h3>
+        <h3 id="video-modal-title" class="lightbox-title" data-i18n="modal.video">Demo Video</h3>
         <button id="video-modal-close" class="lightbox-close" type="button" aria-label="Close video player">&times;</button>
       </div>
       <div id="video-stage" class="video-stage"></div>
@@ -1091,21 +1106,21 @@
   <dialog id="viewer3d-modal" class="lightbox" aria-labelledby="viewer3d-title">
     <div class="lightbox-inner">
       <div class="lightbox-header">
-        <h3 id="viewer3d-title" class="lightbox-title">I-VAMOS (CHI '26) — Interactive 3D Hardware Models</h3>
+        <h3 id="viewer3d-title" class="lightbox-title" data-i18n="modal.3d_title">I-VAMOS (CHI '26) — Interactive 3D Hardware Models</h3>
         <button id="viewer3d-close" class="lightbox-close" type="button" aria-label="Close 3D model viewer">&times;</button>
       </div>
 
       <div class="viewer3d-body">
         <aside class="viewer3d-sidebar" aria-label="3D hardware parts">
           <div class="viewer3d-tabs" role="group" aria-label="Hardware version">
-            <button class="viewer3d-tab" type="button" data-model-version="original" aria-pressed="true">Original (7)</button>
-            <button class="viewer3d-tab" type="button" data-model-version="extended" aria-pressed="false">Extended (6)</button>
+            <button class="viewer3d-tab" type="button" data-model-version="original" aria-pressed="true" data-i18n="modal.3d_orig">Original (7)</button>
+            <button class="viewer3d-tab" type="button" data-model-version="extended" aria-pressed="false" data-i18n="modal.3d_ext">Extended (6)</button>
           </div>
           <p id="viewer3d-version-summary" class="viewer3d-version-summary"></p>
           <div id="viewer3d-part-list" class="viewer3d-part-list"></div>
           <div class="viewer3d-downloads">
             <a id="viewer3d-download" class="action-pill action-pill--demo" href="assets/models/ivamos/original/ballot_slide_main_plate.stl" download>
-              <span>Download Selected STL</span>
+              <span data-i18n="modal.3d_dl">Download Selected STL</span>
             </a>
             <a
               class="action-pill"
@@ -1113,7 +1128,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>All Models on ACM DL (.zip)</span>
+              <span data-i18n="modal.3d_all">All Models on ACM DL (.zip)</span>
             </a>
           </div>
         </aside>
@@ -1126,11 +1141,11 @@
           <div id="viewer3d-status" class="viewer3d-status" aria-live="polite">Initializing 3D viewer...</div>
           <div class="viewer3d-toolbar">
             <div class="viewer3d-controls-group">
-              <button id="viewer3d-autorotate" class="viewer3d-ctrl-btn" type="button" aria-pressed="true">Auto-Rotate</button>
-              <button id="viewer3d-wireframe" class="viewer3d-ctrl-btn" type="button" aria-pressed="false">Wireframe</button>
-              <button id="viewer3d-reset" class="viewer3d-ctrl-btn" type="button">Reset View</button>
+              <button id="viewer3d-autorotate" class="viewer3d-ctrl-btn" type="button" aria-pressed="true" data-i18n="modal.3d_autorotate">Auto-Rotate</button>
+              <button id="viewer3d-wireframe" class="viewer3d-ctrl-btn" type="button" aria-pressed="false" data-i18n="modal.3d_wireframe">Wireframe</button>
+              <button id="viewer3d-reset" class="viewer3d-ctrl-btn" type="button" data-i18n="modal.3d_reset">Reset View</button>
             </div>
-            <span class="viewer3d-hint">Drag to orbit · Scroll to zoom</span>
+            <span class="viewer3d-hint" data-i18n="modal.3d_hint">Drag to orbit · Scroll to zoom</span>
           </div>
         </div>
       </div>
@@ -1142,6 +1157,7 @@
   <!-- Accessible Toast Status -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
+  <script src="assets/i18n.js"></script>
   <script src="assets/main.js"></script>
 </body>
 </html>
